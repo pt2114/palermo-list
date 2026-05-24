@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palermo List — Resident Vendor Directory</title>
+  <meta name="description" content="A resident-sourced vendor and local services directory for Palermo / Piazza Palermo in downtown San Diego." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --panel: #fffaf2;
+      --ink: #201b16;
+      --muted: #756b5f;
+      --line: #e7dccd;
+      --brand: #996533;
+      --brand2: #244b3a;
+      --good: #24734b;
+      --warn: #b26b00;
+      --shadow: 0 18px 60px rgba(53, 35, 18, .12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(153,101,51,.18), transparent 34rem),
+        radial-gradient(circle at 90% 20%, rgba(36,75,58,.14), transparent 26rem),
+        var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 28px 0 18px; }
+    .nav { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; }
+    .mark { width: 38px; height: 38px; border-radius: 12px; display:grid; place-items:center; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand2)); box-shadow: var(--shadow); }
+    .nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .navlinks { display:flex; gap: 18px; align-items:center; }
+    .hero { padding: 54px 0 34px; display:grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items:center; }
+    .eyebrow { color: var(--brand2); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+    h1 { margin: 12px 0 16px; font-size: clamp(42px, 7vw, 82px); line-height: .92; letter-spacing: -.07em; }
+    .lead { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: var(--muted); max-width: 700px; }
+    .ctaRow { display:flex; flex-wrap:wrap; gap: 12px; margin-top: 26px; }
+    .btn { border: 1px solid var(--line); background: var(--panel); padding: 13px 17px; border-radius: 999px; font-weight: 800; text-decoration: none; box-shadow: 0 8px 24px rgba(53,35,18,.08); }
+    .btn.primary { background: var(--ink); color: white; border-color: var(--ink); }
+    .heroCard { background: rgba(255,250,242,.78); backdrop-filter: blur(14px); border: 1px solid rgba(231,220,205,.9); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .heroCard h2 { margin: 0 0 14px; font-size: 22px; letter-spacing: -.03em; }
+    .statgrid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { padding: 16px; border:1px solid var(--line); background:#fffdf8; border-radius: 18px; }
+    .stat b { display:block; font-size: 28px; letter-spacing: -.05em; }
+    .stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
+    section { padding: 28px 0; }
+    .toolbar { position: sticky; top: 0; z-index: 5; padding: 12px 0; background: rgba(247,243,236,.85); backdrop-filter: blur(12px); border-top: 1px solid rgba(231,220,205,.6); border-bottom: 1px solid rgba(231,220,205,.75); }
+    .tools { display:grid; grid-template-columns: 1fr auto; gap: 12px; align-items:center; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; font: inherit; background: #fffdf8; color: var(--ink); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: rgba(153,101,51,.65); box-shadow: 0 0 0 4px rgba(153,101,51,.12); }
+    .chips { display:flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip { border: 1px solid var(--line); background: #fffdf8; color: var(--muted); padding: 8px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor:pointer; }
+    .chip.active { color:#fff; background: var(--brand2); border-color: var(--brand2); }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: rgba(255,250,242,.88); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 10px 34px rgba(53,35,18,.07); display:flex; flex-direction:column; gap: 14px; min-height: 260px; }
+    .topline { display:flex; justify-content: space-between; gap: 12px; align-items:flex-start; }
+    .tag { color: var(--brand2); background: rgba(36,75,58,.09); border:1px solid rgba(36,75,58,.12); padding: 5px 9px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+    h3 { margin:0; font-size:20px; letter-spacing:-.035em; }
+    .desc { color: var(--muted); line-height:1.45; margin:0; }
+    .meta { display:flex; flex-wrap:wrap; gap: 8px; }
+    .pill { border:1px solid var(--line); background:#fffdf8; padding:7px 9px; border-radius:999px; color:var(--muted); font-size:12px; font-weight:700; }
+    .rating { font-weight: 900; color: var(--brand); }
+    .actions { margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; }
+    .smallbtn { text-decoration:none; font-weight:800; border:1px solid var(--line); background:#fffdf8; border-radius:999px; padding:9px 12px; font-size:13px; }
+    .note { padding: 18px; border-radius: var(--radius); border:1px solid var(--line); background:rgba(255,250,242,.8); color:var(--muted); line-height:1.55; }
+    .submitBox { display:grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items:start; }
+    form { background: rgba(255,250,242,.88); border:1px solid var(--line); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); display:grid; gap: 12px; }
+    footer { padding: 34px 0 46px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 860px) { .hero, .submitBox { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } .tools { grid-template-columns:1fr; } .nav { align-items:flex-start; } .navlinks { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo"><div class="mark">P</div><div>Palermo List</div></div>
+      <nav class="navlinks">
+        <a href="#directory">Directory</a>
+        <a href="#submit">Submit a rec</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Resident-sourced vendor directory</div>
+        <h1>Angie’s List, but for Palermo.</h1>
+        <p class="lead">A simple public directory for Palermo / Piazza Palermo residents in downtown San Diego: who to call for HVAC, plumbing, cleaning, locksmiths, movers, handyman work, local services, and building-specific know-how.</p>
+        <div class="ctaRow">
+          <a class="btn primary" href="#directory">Browse vendors</a>
+          <a class="btn" href="#submit">Submit a recommendation</a>
+        </div>
+      </div>
+      <aside class="heroCard" aria-label="Palermo facts">
+        <h2>Built for building-specific memory</h2>
+        <div class="statgrid">
+          <div class="stat"><b>230</b><span>approx. condo units</span></div>
+          <div class="stat"><b>92101</b><span>Cortez Hill / Little Italy edge</span></div>
+          <div class="stat"><b>Local</b><span>vendors who know the building</span></div>
+          <div class="stat"><b>Useful</b><span>not Yelp sludge</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="toolbar">
+      <div class="wrap">
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search: HVAC, plumber, keys, cleaning, movers…" />
+          <select id="sort">
+            <option value="recommended">Sort: recommended first</option>
+            <option value="category">Sort: category</option>
+            <option value="name">Sort: name</option>
+          </select>
+        </div>
+        <div id="chips" class="chips"></div>
+      </div>
+    </div>
+
+    <section id="directory">
+      <div class="wrap">
+        <div id="cards" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap note">
+        <strong>Important:</strong> this is a starter resident directory, not an official HOA site and not affiliated with Palermo, Piazza Palermo, Action Property Management, or any vendor. Publicly known building info and resident-submitted recommendations should be verified before hiring anyone. No fake reviews are included here — entries marked “needs resident review” are placeholders for categories residents commonly need.
+      </div>
+    </section>
+
+    <section id="submit">
+      <div class="wrap submitBox">
+        <div>
+          <div class="eyebrow">Make it better</div>
+          <h2 style="font-size:38px;letter-spacing:-.06em;margin:10px 0">Submit a vendor, warning, or tip.</h2>
+          <p class="lead">The whole point is building-specific memory: who has worked in Palermo, who understands condo constraints, who was fair, who was flaky, and what residents should know before booking.</p>
+        </div>
+        <form id="submitForm">
+          <input id="vendorName" placeholder="Vendor / service name" required />
+          <input id="category" placeholder="Category, e.g. HVAC, plumber, cleaner" required />
+          <textarea id="experience" rows="5" placeholder="What happened? Would you recommend them? Any price/context?" required></textarea>
+          <input id="contact" placeholder="Optional contact info / website / phone" />
+          <button class="btn primary" type="submit">Draft email submission</button>
+          <div style="color:var(--muted);font-size:13px;line-height:1.45">This opens an email draft. A future version can add login, voting, verified residents, and private notes.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Palermo List · A small resident-built experiment for Palermo / Piazza Palermo, downtown San Diego.</div>
+  </footer>
+
+  <script>
+    const vendors = [
+      { name: 'Action Property Management / Piazza Palermo Management', category: 'HOA / Building', rating: 'Official', status: 'Public info', desc: 'Publicly listed management contact for Palermo / Piazza Palermo. Use for HOA, building rules, common-area, access, and official maintenance questions.', tags: ['official channel', 'HOA', 'building'], phone: '(619) 786-7497', url: 'https://piazzapalermo.org/' },
+      { name: 'Flite Mechanical', category: 'HVAC', rating: 'Resident lead', status: 'Verify', desc: 'HVAC company publicly associated with group-discount offers for the Piazza Palermo neighborhood. Good candidate to verify for in-building HVAC familiarity.', tags: ['HVAC', 'possible building familiarity', 'verify pricing'], url: 'https://www.flitemechanical.com/' },
+      { name: 'Locksmith — needs resident rec', category: 'Keys / Locksmith', rating: 'Open slot', status: 'Needs review', desc: 'Add a locksmith who understands condo access, fobs, unit doors, and after-hours downtown logistics.', tags: ['keys', 'fobs', 'urgent'] },
+      { name: 'Plumber — needs resident rec', category: 'Plumbing', rating: 'Open slot', status: 'Needs review', desc: 'Add a plumber who has worked in Palermo stacks/units and understands condo shutoff / HOA coordination.', tags: ['leaks', 'fixtures', 'condo rules'] },
+      { name: 'Handyman — needs resident rec', category: 'Handyman', rating: 'Open slot', status: 'Needs review', desc: 'Add a reliable handyman for mounting, small repairs, fixtures, paint touchups, and move-in punch lists.', tags: ['mounting', 'repairs', 'small jobs'] },
+      { name: 'House cleaner — needs resident rec', category: 'Cleaning', rating: 'Open slot', status: 'Needs review', desc: 'Add cleaners residents actually like: reliable, fair, easy building access, good with recurring or move-out cleans.', tags: ['cleaning', 'move-out', 'recurring'] },
+      { name: 'Appliance repair — needs resident rec', category: 'Appliance', rating: 'Open slot', status: 'Needs review', desc: 'Add someone for fridge, dishwasher, washer/dryer, oven, and small appliance repairs inside Palermo units.', tags: ['washer/dryer', 'dishwasher', 'fridge'] },
+      { name: 'Mover — needs resident rec', category: 'Moving', rating: 'Open slot', status: 'Needs review', desc: 'Add movers who handle elevator reservations, downtown parking, loading zones, certificates of insurance, and condo move rules.', tags: ['COI', 'elevator', 'downtown parking'] },
+      { name: 'Pet services — needs resident rec', category: 'Pets', rating: 'Open slot', status: 'Needs review', desc: 'Add dog walkers, pet sitters, groomers, and nearby vets that work well for Palermo residents.', tags: ['dog walking', 'pet sitting', 'nearby'] },
+      { name: 'Internet setup — resident notes wanted', category: 'Internet / Utilities', rating: 'Open slot', status: 'Needs review', desc: 'Collect resident notes on best internet options, install quirks, speeds, and dead zones in the building.', tags: ['internet', 'utilities', 'setup'] },
+      { name: 'Local coffee / food favorites', category: 'Neighborhood', rating: 'Open slot', status: 'Needs review', desc: 'Resident favorites near Palermo for coffee, quick meals, groceries, takeout, and low-effort weeknight food.', tags: ['coffee', 'food', 'walkable'] },
+      { name: 'Noise / flooring notes', category: 'Building Tips', rating: 'Known issue', status: 'Public info', desc: 'Public condo writeups mention sound insulation concerns and flooring restrictions. Add resident tips for rugs, soundproofing, and neighbor etiquette.', tags: ['noise', 'flooring', 'rules'] }
+    ];
+
+    const categories = ['All', ...Array.from(new Set(vendors.map(v => v.category)))];
+    let active = 'All';
+    const cards = document.getElementById('cards');
+    const search = document.getElementById('search');
+    const sort = document.getElementById('sort');
+    const chips = document.getElementById('chips');
+
+    function renderChips() {
+      chips.innerHTML = categories.map(c => `<button class="chip ${c === active ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+      chips.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => { active = btn.dataset.cat; render(); }));
+    }
+
+    function score(v) {
+      if (v.rating === 'Official') return 0;
+      if (v.rating === 'Resident lead') return 1;
+      if (v.status === 'Public info') return 2;
+      return 3;
+    }
+
+    function render() {
+      renderChips();
+      const q = search.value.toLowerCase().trim();
+      let list = vendors.filter(v => active === 'All' || v.category === active).filter(v => !q || [v.name, v.category, v.desc, ...(v.tags || [])].join(' ').toLowerCase().includes(q));
+      if (sort.value === 'category') list.sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      else if (sort.value === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+      else list.sort((a,b) => score(a) - score(b) || a.category.localeCompare(b.category));
+      cards.innerHTML = list.map(v => `
+        <article class="card">
+          <div class="topline"><div><h3>${v.name}</h3><div class="rating">${v.rating}</div></div><div class="tag">${v.category}</div></div>
+          <p class="desc">${v.desc}</p>
+          <div class="meta">${v.tags.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+          <div class="actions">
+            ${v.phone ? `<a class="smallbtn" href="tel:${v.phone.replace(/[^+\d]/g,'')}">${v.phone}</a>` : ''}
+            ${v.url ? `<a class="smallbtn" href="${v.url}" target="_blank" rel="noopener">Website</a>` : ''}
+            <a class="smallbtn" href="#submit">Add note</a>
+          </div>
+        </article>
+      `).join('') || '<div class="note">No matches yet. Try another search or submit a recommendation.</div>';
+    }
+
+    search.addEventListener('input', render);
+    sort.addEventListener('change', render);
+    document.getElementById('submitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subject = encodeURIComponent('Palermo List recommendation: ' + document.getElementById('vendorName').value);
+      const body = encodeURIComponent(`Vendor: ${document.getElementById('vendorName').value}\nCategory: ${document.getElementById('category').value}\nContact: ${document.getElementById('contact').value}\n\nExperience:\n${document.getElementById('experience').value}\n\nCan this be posted publicly? Yes / No\nSubmitted by unit/name/contact, optional:`);
+      window.location.href = `mailto:palermolist@example.com?subject=${subject}&body=${body}`;
+    });
+    render();
+  </script>
+</body>
+</html>
