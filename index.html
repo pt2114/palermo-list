@@ -3,90 +3,103 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Palermo List — Resident Vendor Directory</title>
-  <meta name="description" content="A resident-sourced vendor and local services directory for Palermo / Piazza Palermo in downtown San Diego." />
+  <title>Palermo List — trusted vendors for Palermo residents</title>
+  <meta name="description" content="A cute resident-sourced vendor and local services directory for Palermo / Piazza Palermo in downtown San Diego." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f3ec;
-      --panel: #fffaf2;
-      --ink: #201b16;
-      --muted: #756b5f;
-      --line: #e7dccd;
-      --brand: #996533;
-      --brand2: #244b3a;
-      --good: #24734b;
-      --warn: #b26b00;
-      --shadow: 0 18px 60px rgba(53, 35, 18, .12);
-      --radius: 22px;
+      --cream: #fff7ea;
+      --paper: #fffdf8;
+      --butter: #ffe2a8;
+      --peach: #ffb7a3;
+      --terra: #b96337;
+      --olive: #45684b;
+      --mint: #dcebdc;
+      --ink: #231713;
+      --muted: #76675d;
+      --line: rgba(62, 40, 28, .13);
+      --shadow: 0 22px 70px rgba(88, 55, 24, .16);
+      --radius: 28px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      color: var(--ink);
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(153,101,51,.18), transparent 34rem),
-        radial-gradient(circle at 90% 20%, rgba(36,75,58,.14), transparent 26rem),
-        var(--bg);
-      color: var(--ink);
+        radial-gradient(circle at 12% 8%, rgba(255, 183, 163, .55), transparent 25rem),
+        radial-gradient(circle at 88% 12%, rgba(220, 235, 220, .95), transparent 25rem),
+        radial-gradient(circle at 54% 48%, rgba(255, 226, 168, .55), transparent 32rem),
+        var(--cream);
     }
     a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
-    header { padding: 28px 0 18px; }
-    .nav { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; }
-    .mark { width: 38px; height: 38px; border-radius: 12px; display:grid; place-items:center; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand2)); box-shadow: var(--shadow); }
-    .nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .wrap { width: min(1180px, calc(100% - 34px)); margin: 0 auto; }
+    .blob { position: fixed; inset: auto auto 4% -7%; width: 290px; height: 290px; border-radius: 45% 55% 58% 42%; background: rgba(185,99,55,.10); filter: blur(1px); pointer-events: none; z-index:-1; }
+    header { padding: 22px 0 8px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap: 16px; }
+    .logo { display:flex; align-items:center; gap: 11px; font-weight: 900; letter-spacing: -.04em; font-size: 18px; }
+    .mark { width: 42px; height: 42px; border-radius: 15px; display:grid; place-items:center; color:#fff; background: linear-gradient(135deg, var(--terra), var(--olive)); box-shadow: 0 12px 30px rgba(69,104,75,.22); transform: rotate(-3deg); }
     .navlinks { display:flex; gap: 18px; align-items:center; }
-    .hero { padding: 54px 0 34px; display:grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items:center; }
-    .eyebrow { color: var(--brand2); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
-    h1 { margin: 12px 0 16px; font-size: clamp(42px, 7vw, 82px); line-height: .92; letter-spacing: -.07em; }
-    .lead { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: var(--muted); max-width: 700px; }
-    .ctaRow { display:flex; flex-wrap:wrap; gap: 12px; margin-top: 26px; }
-    .btn { border: 1px solid var(--line); background: var(--panel); padding: 13px 17px; border-radius: 999px; font-weight: 800; text-decoration: none; box-shadow: 0 8px 24px rgba(53,35,18,.08); }
-    .btn.primary { background: var(--ink); color: white; border-color: var(--ink); }
-    .heroCard { background: rgba(255,250,242,.78); backdrop-filter: blur(14px); border: 1px solid rgba(231,220,205,.9); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-    .heroCard h2 { margin: 0 0 14px; font-size: 22px; letter-spacing: -.03em; }
-    .statgrid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .stat { padding: 16px; border:1px solid var(--line); background:#fffdf8; border-radius: 18px; }
-    .stat b { display:block; font-size: 28px; letter-spacing: -.05em; }
-    .stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
-    section { padding: 28px 0; }
-    .toolbar { position: sticky; top: 0; z-index: 5; padding: 12px 0; background: rgba(247,243,236,.85); backdrop-filter: blur(12px); border-top: 1px solid rgba(231,220,205,.6); border-bottom: 1px solid rgba(231,220,205,.75); }
+    .navlinks a { text-decoration:none; color:var(--muted); font-weight:800; font-size:14px; }
+    .hero { display:grid; grid-template-columns: 1.08fr .92fr; gap: 28px; align-items:center; padding: 58px 0 38px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding: 8px 11px; border:1px solid var(--line); border-radius:999px; background: rgba(255,253,248,.72); color: var(--olive); text-transform:uppercase; letter-spacing:.11em; font-size:11px; font-weight:900; }
+    h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(58px, 9vw, 118px); line-height: .84; letter-spacing: -.055em; margin: 18px 0 16px; font-weight:400; }
+    .lead { color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height:1.44; max-width: 720px; }
+    .ctaRow { display:flex; flex-wrap:wrap; gap: 12px; margin-top: 25px; }
+    .btn { appearance:none; border:1px solid var(--line); background: rgba(255,253,248,.9); color: var(--ink); text-decoration:none; font-weight:900; border-radius:999px; padding: 13px 17px; box-shadow: 0 12px 35px rgba(88,55,24,.10); cursor:pointer; }
+    .btn.primary { background: var(--ink); color:#fff; border-color: var(--ink); }
+    .heroPanel { position:relative; border:1px solid var(--line); background: rgba(255,253,248,.74); backdrop-filter: blur(16px); border-radius: 36px; padding: 21px; box-shadow: var(--shadow); overflow:hidden; }
+    .heroPanel:before { content:""; position:absolute; right:-50px; top:-70px; width:180px; height:180px; background: var(--butter); border-radius: 43% 57% 60% 40%; opacity:.8; }
+    .miniMap { position:relative; min-height: 360px; border-radius: 26px; background: linear-gradient(145deg, #fff3df, #f4eadb); border: 1px solid rgba(62,40,28,.10); padding:18px; display:grid; gap: 12px; align-content:start; }
+    .pin { display:flex; gap: 12px; align-items:flex-start; background: rgba(255,253,248,.86); border:1px solid var(--line); border-radius: 19px; padding: 13px; box-shadow: 0 9px 22px rgba(88,55,24,.08); }
+    .pinIcon { width:36px; height:36px; border-radius: 13px; display:grid; place-items:center; background: var(--mint); }
+    .pin b { display:block; letter-spacing:-.03em; }
+    .pin span { color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .sectionHead { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom: 18px; }
+    h2 { font-family:"Instrument Serif", Georgia, serif; font-weight:400; letter-spacing:-.055em; font-size: clamp(38px, 5vw, 64px); line-height:.95; margin: 0; }
+    .sectionHead p { color:var(--muted); margin:0; max-width: 520px; line-height:1.5; }
+    .toolbar { position: sticky; top:0; z-index:10; padding: 12px 0; background: rgba(255,247,234,.80); backdrop-filter: blur(15px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     .tools { display:grid; grid-template-columns: 1fr auto; gap: 12px; align-items:center; }
-    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; font: inherit; background: #fffdf8; color: var(--ink); outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: rgba(153,101,51,.65); box-shadow: 0 0 0 4px rgba(153,101,51,.12); }
-    .chips { display:flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .chip { border: 1px solid var(--line); background: #fffdf8; color: var(--muted); padding: 8px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor:pointer; }
-    .chip.active { color:#fff; background: var(--brand2); border-color: var(--brand2); }
-    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { background: rgba(255,250,242,.88); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 10px 34px rgba(53,35,18,.07); display:flex; flex-direction:column; gap: 14px; min-height: 260px; }
-    .topline { display:flex; justify-content: space-between; gap: 12px; align-items:flex-start; }
-    .tag { color: var(--brand2); background: rgba(36,75,58,.09); border:1px solid rgba(36,75,58,.12); padding: 5px 9px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
-    h3 { margin:0; font-size:20px; letter-spacing:-.035em; }
-    .desc { color: var(--muted); line-height:1.45; margin:0; }
-    .meta { display:flex; flex-wrap:wrap; gap: 8px; }
-    .pill { border:1px solid var(--line); background:#fffdf8; padding:7px 9px; border-radius:999px; color:var(--muted); font-size:12px; font-weight:700; }
-    .rating { font-weight: 900; color: var(--brand); }
+    input, select, textarea { width:100%; border:1px solid var(--line); border-radius:18px; padding: 13px 14px; font: inherit; background: rgba(255,253,248,.86); color:var(--ink); outline:none; }
+    .chips { display:flex; gap: 8px; flex-wrap:wrap; margin-top: 12px; }
+    .chip { border:1px solid var(--line); background:rgba(255,253,248,.82); color:var(--muted); padding:8px 11px; border-radius:999px; font-size:13px; font-weight:900; cursor:pointer; }
+    .chip.active { color:#fff; background:var(--olive); border-color:var(--olive); }
+    section { padding: 34px 0; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { border:1px solid var(--line); background: rgba(255,253,248,.82); backdrop-filter: blur(10px); border-radius: var(--radius); padding:18px; box-shadow: 0 14px 46px rgba(88,55,24,.09); display:flex; flex-direction:column; gap:13px; min-height: 344px; position:relative; overflow:hidden; }
+    .card.recommended:before { content:"recommended"; position:absolute; top: 15px; right: 15px; background: var(--ink); color:#fff; border-radius:999px; padding: 6px 9px; font-size:10px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+    .cat { display:inline-flex; width:max-content; color:var(--olive); background:rgba(69,104,75,.10); border:1px solid rgba(69,104,75,.12); padding:6px 9px; border-radius:999px; font-size:12px; font-weight:900; }
+    h3 { margin: 0; font-size: 23px; letter-spacing:-.045em; max-width: calc(100% - 92px); }
+    .why { color:var(--muted); line-height:1.45; margin:0; }
+    .price { background: linear-gradient(135deg, rgba(255,226,168,.75), rgba(220,235,220,.62)); border:1px solid rgba(62,40,28,.10); border-radius:20px; padding:12px; }
+    .price b { display:block; font-size:18px; letter-spacing:-.04em; }
+    .price span { display:block; color:var(--muted); font-size:12px; line-height:1.35; margin-top:3px; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag { border:1px solid var(--line); background:rgba(255,253,248,.88); padding:7px 9px; border-radius:999px; color:var(--muted); font-size:12px; font-weight:800; }
     .actions { margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; }
-    .smallbtn { text-decoration:none; font-weight:800; border:1px solid var(--line); background:#fffdf8; border-radius:999px; padding:9px 12px; font-size:13px; }
-    .note { padding: 18px; border-radius: var(--radius); border:1px solid var(--line); background:rgba(255,250,242,.8); color:var(--muted); line-height:1.55; }
+    .smallbtn { text-decoration:none; border:1px solid var(--line); background:rgba(255,253,248,.9); border-radius:999px; padding:9px 11px; font-size:13px; font-weight:900; }
+    .trust { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .trustCard { border:1px solid var(--line); background: rgba(255,253,248,.78); border-radius:24px; padding:17px; color: var(--muted); line-height:1.45; }
+    .trustCard b { display:block; color:var(--ink); margin-bottom:5px; }
     .submitBox { display:grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items:start; }
-    form { background: rgba(255,250,242,.88); border:1px solid var(--line); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); display:grid; gap: 12px; }
-    footer { padding: 34px 0 46px; color: var(--muted); font-size: 13px; }
-    @media (max-width: 860px) { .hero, .submitBox { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } .tools { grid-template-columns:1fr; } .nav { align-items:flex-start; } .navlinks { display:none; } }
+    form { border:1px solid var(--line); background: rgba(255,253,248,.82); border-radius: var(--radius); padding:18px; box-shadow:var(--shadow); display:grid; gap:12px; }
+    footer { padding: 36px 0 48px; color:var(--muted); font-size:13px; line-height:1.5; }
+    @media (max-width: 940px) { .hero, .submitBox { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } .trust { grid-template-columns:1fr 1fr; } .tools { grid-template-columns:1fr; } }
+    @media (max-width: 620px) { .navlinks { display:none; } .trust { grid-template-columns:1fr; } h3 { max-width:100%; padding-right: 0; } .card.recommended:before { position:static; width:max-content; order:-1; } }
   </style>
 </head>
 <body>
+  <div class="blob"></div>
   <header>
     <div class="wrap nav">
-      <div class="logo"><div class="mark">P</div><div>Palermo List</div></div>
+      <div class="logo"><div class="mark">☕</div><div>Palermo List</div></div>
       <nav class="navlinks">
-        <a href="#directory">Directory</a>
-        <a href="#submit">Submit a rec</a>
-        <a href="#about">About</a>
+        <a href="#directory">Vendors</a>
+        <a href="#pricing">Trust rules</a>
+        <a href="#submit">Add a rec</a>
       </nav>
     </div>
   </header>
@@ -94,33 +107,48 @@
   <main>
     <div class="wrap hero">
       <div>
-        <div class="eyebrow">Resident-sourced vendor directory</div>
-        <h1>Angie’s List, but for Palermo.</h1>
-        <p class="lead">A simple public directory for Palermo / Piazza Palermo residents in downtown San Diego: who to call for HVAC, plumbing, cleaning, locksmiths, movers, handyman work, local services, and building-specific know-how.</p>
+        <div class="eyebrow">✨ Palermo / Piazza Palermo · 1501 Front St</div>
+        <h1>The cute little vendor list your building deserves.</h1>
+        <p class="lead">Angie’s List, but hyperlocal: one recommended starter vendor per category, rough pricing, and Palermo-specific notes so residents can skip the search sludge.</p>
         <div class="ctaRow">
-          <a class="btn primary" href="#directory">Browse vendors</a>
-          <a class="btn" href="#submit">Submit a recommendation</a>
+          <a class="btn primary" href="#directory">Browse recommended vendors</a>
+          <a class="btn" href="#submit">Submit a resident review</a>
         </div>
       </div>
-      <aside class="heroCard" aria-label="Palermo facts">
-        <h2>Built for building-specific memory</h2>
-        <div class="statgrid">
-          <div class="stat"><b>230</b><span>approx. condo units</span></div>
-          <div class="stat"><b>92101</b><span>Cortez Hill / Little Italy edge</span></div>
-          <div class="stat"><b>Local</b><span>vendors who know the building</span></div>
-          <div class="stat"><b>Useful</b><span>not Yelp sludge</span></div>
+      <aside class="heroPanel">
+        <div class="miniMap">
+          <div class="pin"><div class="pinIcon">🏢</div><div><b>Building-specific</b><span>Condos have rules: COIs, elevator reservations, HOA coordination, noise/flooring limits.</span></div></div>
+          <div class="pin"><div class="pinIcon">💸</div><div><b>Pricing first</b><span>Every category starts with realistic local price expectations before you call.</span></div></div>
+          <div class="pin"><div class="pinIcon">🌿</div><div><b>No fake reviews</b><span>Starter picks are public-reputation picks until residents submit verified Palermo experiences.</span></div></div>
+          <div class="pin"><div class="pinIcon">🛠️</div><div><b>Practical categories</b><span>HVAC, plumbing, locksmith, cleaning, movers, pets, internet, handyman, appliance repair.</span></div></div>
         </div>
       </aside>
     </div>
 
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sectionHead">
+          <h2>Trust rules</h2>
+          <p>This version is prettier and more useful, but honest: “recommended” means a strong public starter pick, not yet a verified Palermo resident consensus.</p>
+        </div>
+        <div class="trust">
+          <div class="trustCard"><b>1. Confirm licensing</b>Ask for license, insurance, and W‑9/COI if the building requires it.</div>
+          <div class="trustCard"><b>2. Get the price in writing</b>Use the ranges here as a smell test. Cheap phone quotes can balloon.</div>
+          <div class="trustCard"><b>3. Mention Palermo</b>Ask if they’ve worked at Piazza Palermo / downtown condos before.</div>
+          <div class="trustCard"><b>4. Report back</b>The list gets powerful when residents add real outcomes and prices.</div>
+        </div>
+      </div>
+    </section>
+
     <div class="toolbar">
       <div class="wrap">
         <div class="tools">
-          <input id="search" type="search" placeholder="Search: HVAC, plumber, keys, cleaning, movers…" />
+          <input id="search" type="search" placeholder="Search HVAC, plumber, cleaner, COI, fobs, dog walker…" />
           <select id="sort">
-            <option value="recommended">Sort: recommended first</option>
-            <option value="category">Sort: category</option>
-            <option value="name">Sort: name</option>
+            <option value="recommended">Recommended first</option>
+            <option value="price">Lowest starter price</option>
+            <option value="category">Category</option>
+            <option value="name">Name</option>
           </select>
         </div>
         <div id="chips" class="chips"></div>
@@ -129,53 +157,53 @@
 
     <section id="directory">
       <div class="wrap">
+        <div class="sectionHead">
+          <h2>Recommended starters</h2>
+          <p>One best first call per category, with backup categories ready for resident nominations.</p>
+        </div>
         <div id="cards" class="grid"></div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="wrap note">
-        <strong>Important:</strong> this is a starter resident directory, not an official HOA site and not affiliated with Palermo, Piazza Palermo, Action Property Management, or any vendor. Publicly known building info and resident-submitted recommendations should be verified before hiring anyone. No fake reviews are included here — entries marked “needs resident review” are placeholders for categories residents commonly need.
       </div>
     </section>
 
     <section id="submit">
       <div class="wrap submitBox">
         <div>
-          <div class="eyebrow">Make it better</div>
-          <h2 style="font-size:38px;letter-spacing:-.06em;margin:10px 0">Submit a vendor, warning, or tip.</h2>
-          <p class="lead">The whole point is building-specific memory: who has worked in Palermo, who understands condo constraints, who was fair, who was flaky, and what residents should know before booking.</p>
+          <div class="eyebrow">💌 resident intel wanted</div>
+          <h2>Make it real.</h2>
+          <p class="lead">Send the actual good/bad vendors: what they did, what you paid, whether they handled Palermo logistics, and whether you’d use them again.</p>
         </div>
         <form id="submitForm">
           <input id="vendorName" placeholder="Vendor / service name" required />
           <input id="category" placeholder="Category, e.g. HVAC, plumber, cleaner" required />
-          <textarea id="experience" rows="5" placeholder="What happened? Would you recommend them? Any price/context?" required></textarea>
-          <input id="contact" placeholder="Optional contact info / website / phone" />
+          <textarea id="experience" rows="5" placeholder="What happened? Price? Would you recommend them? Any Palermo-specific notes?" required></textarea>
+          <input id="contact" placeholder="Optional website / phone / your contact" />
           <button class="btn primary" type="submit">Draft email submission</button>
-          <div style="color:var(--muted);font-size:13px;line-height:1.45">This opens an email draft. A future version can add login, voting, verified residents, and private notes.</div>
+          <div style="color:var(--muted);font-size:13px;line-height:1.45">Current email is a placeholder. Swap in the HOA/resident-list inbox when ready.</div>
         </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">Palermo List · A small resident-built experiment for Palermo / Piazza Palermo, downtown San Diego.</div>
+    <div class="wrap">
+      Palermo List is not affiliated with Palermo, Piazza Palermo, the HOA, Action Property Management, or any vendor. Prices are estimates from public San Diego market info and vendor pages; verify before booking.
+    </div>
   </footer>
 
   <script>
     const vendors = [
-      { name: 'Action Property Management / Piazza Palermo Management', category: 'HOA / Building', rating: 'Official', status: 'Public info', desc: 'Publicly listed management contact for Palermo / Piazza Palermo. Use for HOA, building rules, common-area, access, and official maintenance questions.', tags: ['official channel', 'HOA', 'building'], phone: '(619) 786-7497', url: 'https://piazzapalermo.org/' },
-      { name: 'Flite Mechanical', category: 'HVAC', rating: 'Resident lead', status: 'Verify', desc: 'HVAC company publicly associated with group-discount offers for the Piazza Palermo neighborhood. Good candidate to verify for in-building HVAC familiarity.', tags: ['HVAC', 'possible building familiarity', 'verify pricing'], url: 'https://www.flitemechanical.com/' },
-      { name: 'Locksmith — needs resident rec', category: 'Keys / Locksmith', rating: 'Open slot', status: 'Needs review', desc: 'Add a locksmith who understands condo access, fobs, unit doors, and after-hours downtown logistics.', tags: ['keys', 'fobs', 'urgent'] },
-      { name: 'Plumber — needs resident rec', category: 'Plumbing', rating: 'Open slot', status: 'Needs review', desc: 'Add a plumber who has worked in Palermo stacks/units and understands condo shutoff / HOA coordination.', tags: ['leaks', 'fixtures', 'condo rules'] },
-      { name: 'Handyman — needs resident rec', category: 'Handyman', rating: 'Open slot', status: 'Needs review', desc: 'Add a reliable handyman for mounting, small repairs, fixtures, paint touchups, and move-in punch lists.', tags: ['mounting', 'repairs', 'small jobs'] },
-      { name: 'House cleaner — needs resident rec', category: 'Cleaning', rating: 'Open slot', status: 'Needs review', desc: 'Add cleaners residents actually like: reliable, fair, easy building access, good with recurring or move-out cleans.', tags: ['cleaning', 'move-out', 'recurring'] },
-      { name: 'Appliance repair — needs resident rec', category: 'Appliance', rating: 'Open slot', status: 'Needs review', desc: 'Add someone for fridge, dishwasher, washer/dryer, oven, and small appliance repairs inside Palermo units.', tags: ['washer/dryer', 'dishwasher', 'fridge'] },
-      { name: 'Mover — needs resident rec', category: 'Moving', rating: 'Open slot', status: 'Needs review', desc: 'Add movers who handle elevator reservations, downtown parking, loading zones, certificates of insurance, and condo move rules.', tags: ['COI', 'elevator', 'downtown parking'] },
-      { name: 'Pet services — needs resident rec', category: 'Pets', rating: 'Open slot', status: 'Needs review', desc: 'Add dog walkers, pet sitters, groomers, and nearby vets that work well for Palermo residents.', tags: ['dog walking', 'pet sitting', 'nearby'] },
-      { name: 'Internet setup — resident notes wanted', category: 'Internet / Utilities', rating: 'Open slot', status: 'Needs review', desc: 'Collect resident notes on best internet options, install quirks, speeds, and dead zones in the building.', tags: ['internet', 'utilities', 'setup'] },
-      { name: 'Local coffee / food favorites', category: 'Neighborhood', rating: 'Open slot', status: 'Needs review', desc: 'Resident favorites near Palermo for coffee, quick meals, groceries, takeout, and low-effort weeknight food.', tags: ['coffee', 'food', 'walkable'] },
-      { name: 'Noise / flooring notes', category: 'Building Tips', rating: 'Known issue', status: 'Public info', desc: 'Public condo writeups mention sound insulation concerns and flooring restrictions. Add resident tips for rugs, soundproofing, and neighbor etiquette.', tags: ['noise', 'flooring', 'rules'] }
+      { name:'Action Property Management / Piazza Palermo', category:'HOA / Building', price:'HOA contact', low:0, recommended:true, source:'Public building/HOA info', why:'Best first stop for official building questions: access, common areas, rules, maintenance, move requirements, and HOA process.', tags:['official channel','building rules','HOA'], phone:'(619) 786-7497', url:'https://piazzapalermo.org/' },
+      { name:'AirMaxx Heating & Air Conditioning', category:'HVAC', price:'Diagnostic often $75–$125; common repairs $150–$600', low:150, recommended:true, source:'Public HVAC price guides + high review volume', why:'Strong starter pick for AC/HVAC because they publish useful San Diego repair pricing and have broad local reputation.', tags:['AC repair','transparent price guide','C-20 check'], url:'https://airmaxx.com/' },
+      { name:'PrimeFlow Plumbing', category:'Plumbing', price:'Service call ~$89+; after-hours ~$129+; repairs vary', low:89, recommended:true, source:'Public downtown service/pricing info', why:'Good first call for downtown 92101 plumbing because public materials specifically emphasize downtown/high-rise/condo response.', tags:['downtown','emergency','condo-aware'], url:'https://emergency-plumber-in-san-diego-ca.homeservico.com/areas-we-serve/downtown-92101' },
+      { name:'Busy Bees Locks & Keys', category:'Keys / Locksmith', price:'Lockouts/rekeys commonly ~$95–$240 depending service', low:95, recommended:true, source:'Public location + pricing research', why:'Best starter locksmith because they have a physical downtown shop on Kettner and broad residential/commercial service coverage.', tags:['downtown shop','lockout','rekey','fobs ask first'], url:'https://www.busybeeslocksmith.com/locations/downtown-san-diego-locksmith/' },
+      { name:'Ace Handyman Services San Diego', category:'Handyman', price:'Typically ~$100–$175/hr; small-job minimums common', low:100, recommended:true, source:'Market estimate; verify quote', why:'A safer starter category pick for small condo jobs because a branded handyman service is more likely to be insured and schedulable than a random solo lead.', tags:['mounting','fixtures','small repairs','insured ask'], url:'https://www.acehandymanservices.com/' },
+      { name:'WHB Cleaning', category:'Cleaning', price:'Standard 1BR/studio often ~$120–$225; hourly ~$45–$65/cleaner', low:120, recommended:true, source:'Public downtown cleaning page + pricing research', why:'Good first call for Palermo because they explicitly serve Downtown / Cortez Hill / Little Italy-adjacent neighborhoods.', tags:['standard clean','deep clean','move-out'], url:'https://whbcleaning.com/house-cleaning-in-downtown-sandiego/' },
+      { name:'Econo Appliance Service', category:'Appliance Repair', price:'Service calls commonly ~$75–$150; repairs often $150–$500+', low:150, recommended:true, source:'Market estimate; resident verification needed', why:'Starter appliance-repair pick for fridges, dishwashers, laundry, ovens. Verify condo access, brand coverage, and service-call credit.', tags:['dishwasher','fridge','washer/dryer','quote first'], url:'https://www.econoappliance.com/' },
+      { name:'TWO MEN AND A TRUCK — San Diego', category:'Moving', price:'2 movers + truck often ~$120–$160/hr; COI required for condos', low:120, recommended:true, source:'Public mover pricing + downtown condo guidance', why:'Good first mover because they are established, insured, and used to apartment/condo logistics. Ask for COI and elevator timing up front.', tags:['COI','elevator','insured','downtown'], url:'https://twomenandatruck.com/movers/ca/san-diego' },
+      { name:'Lucky Dog Pet Sitting & Dog Walking', category:'Pets', price:'30-min walk ~$28; 45-min ~$34; 60-min ~$42', low:28, recommended:true, source:'Public downtown service/pricing info', why:'Strong Palermo starter pick because they explicitly cover downtown neighborhoods including Cortez Hill / Marina / Gaslamp / East Village.', tags:['dog walking','pet sitting','downtown'], url:'https://www.luckydogsandiego.com/dog-walking' },
+      { name:'AT&T Fiber or Cox', category:'Internet / Utilities', price:'Often ~$55–$90/mo depending plan/promos; check unit availability', low:55, recommended:true, source:'Provider availability/pricing varies by unit', why:'For Palermo, the best “vendor” is whichever provider actually serves your unit with the best speed. Residents should add real speed tests by floor/stack.', tags:['internet','speed test','unit-specific'], url:'https://www.att.com/internet/fiber/' },
+      { name:'Mona Lisa Italian Foods', category:'Neighborhood Food', price:'Sandwiches/meals often ~$12–$25', low:12, recommended:true, source:'Neighborhood staple; verify current menu', why:'A useful nearby Little Italy staple for quick food, groceries, and “I don’t want to cook” nights.', tags:['Little Italy','walkable','deli'], url:'https://monalisalittleitaly.com/' },
+      { name:'Resident noise/flooring playbook', category:'Building Tips', price:'Rugs/pads ~$100–$500; soundproofing varies', low:100, recommended:true, source:'Public building notes + resident tips needed', why:'Public condo writeups mention sound insulation/flooring constraints. This slot should become the resident guide to rugs, pads, and neighbor etiquette.', tags:['noise','rugs','flooring rules','tips'], url:'#submit' }
     ];
 
     const categories = ['All', ...Array.from(new Set(vendors.map(v => v.category)))];
@@ -190,40 +218,36 @@
       chips.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => { active = btn.dataset.cat; render(); }));
     }
 
-    function score(v) {
-      if (v.rating === 'Official') return 0;
-      if (v.rating === 'Resident lead') return 1;
-      if (v.status === 'Public info') return 2;
-      return 3;
-    }
-
     function render() {
       renderChips();
       const q = search.value.toLowerCase().trim();
-      let list = vendors.filter(v => active === 'All' || v.category === active).filter(v => !q || [v.name, v.category, v.desc, ...(v.tags || [])].join(' ').toLowerCase().includes(q));
-      if (sort.value === 'category') list.sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      let list = vendors.filter(v => active === 'All' || v.category === active)
+        .filter(v => !q || [v.name, v.category, v.why, v.price, v.source, ...(v.tags || [])].join(' ').toLowerCase().includes(q));
+      if (sort.value === 'price') list.sort((a,b) => a.low - b.low || a.name.localeCompare(b.name));
+      else if (sort.value === 'category') list.sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
       else if (sort.value === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
-      else list.sort((a,b) => score(a) - score(b) || a.category.localeCompare(b.category));
+      else list.sort((a,b) => Number(b.recommended) - Number(a.recommended) || a.category.localeCompare(b.category));
       cards.innerHTML = list.map(v => `
-        <article class="card">
-          <div class="topline"><div><h3>${v.name}</h3><div class="rating">${v.rating}</div></div><div class="tag">${v.category}</div></div>
-          <p class="desc">${v.desc}</p>
-          <div class="meta">${v.tags.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+        <article class="card ${v.recommended ? 'recommended' : ''}">
+          <div class="cat">${v.category}</div>
+          <h3>${v.name}</h3>
+          <p class="why">${v.why}</p>
+          <div class="price"><b>${v.price}</b><span>${v.source}</span></div>
+          <div class="tags">${v.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
           <div class="actions">
             ${v.phone ? `<a class="smallbtn" href="tel:${v.phone.replace(/[^+\d]/g,'')}">${v.phone}</a>` : ''}
-            ${v.url ? `<a class="smallbtn" href="${v.url}" target="_blank" rel="noopener">Website</a>` : ''}
-            <a class="smallbtn" href="#submit">Add note</a>
+            ${v.url ? `<a class="smallbtn" href="${v.url}" target="_blank" rel="noopener">Open</a>` : ''}
+            <a class="smallbtn" href="#submit">Add review</a>
           </div>
-        </article>
-      `).join('') || '<div class="note">No matches yet. Try another search or submit a recommendation.</div>';
+        </article>`).join('') || '<div class="trustCard">No matches. Submit the vendor Palermo needs.</div>';
     }
 
     search.addEventListener('input', render);
     sort.addEventListener('change', render);
     document.getElementById('submitForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const subject = encodeURIComponent('Palermo List recommendation: ' + document.getElementById('vendorName').value);
-      const body = encodeURIComponent(`Vendor: ${document.getElementById('vendorName').value}\nCategory: ${document.getElementById('category').value}\nContact: ${document.getElementById('contact').value}\n\nExperience:\n${document.getElementById('experience').value}\n\nCan this be posted publicly? Yes / No\nSubmitted by unit/name/contact, optional:`);
+      const subject = encodeURIComponent('Palermo List resident recommendation: ' + document.getElementById('vendorName').value);
+      const body = encodeURIComponent(`Vendor: ${document.getElementById('vendorName').value}\nCategory: ${document.getElementById('category').value}\nContact: ${document.getElementById('contact').value}\n\nExperience / price / Palermo notes:\n${document.getElementById('experience').value}\n\nCan this be posted publicly? Yes / No\nSubmitted by unit/name/contact, optional:`);
       window.location.href = `mailto:palermolist@example.com?subject=${subject}&body=${body}`;
     });
     render();
